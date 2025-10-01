@@ -14,7 +14,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 class ContractLifecycleManager:
-    """Main class for managing contract documents with ChromaDB vector storage"""
+    #Main class for managing contract documents with ChromaDB vector storage
     
     SUPPORTED_EXTENSIONS = {'.pdf', '.docx', '.txt', '.png', '.jpg', '.jpeg', '.tiff', '.bmp'}
     
@@ -53,7 +53,7 @@ class ContractLifecycleManager:
         logger.info(f"CLM System initialized with documents path: {self.documents_path}")
     
     def _load_metadata(self) -> Dict[str, Dict[str, Any]]:
-        """Load file metadata from storage"""
+        #Load file metadata from storage
         if self.metadata_file.exists():
             try:
                 with open(self.metadata_file, 'r') as f:
@@ -63,7 +63,7 @@ class ContractLifecycleManager:
         return {}
     
     def _save_metadata(self):
-        """Save file metadata to storage"""
+        #Save file metadata to storage
         try:
             with open(self.metadata_file, 'w') as f:
                 json.dump(self.file_metadata, f, indent=2, default=str)
@@ -71,7 +71,7 @@ class ContractLifecycleManager:
             logger.error(f"Could not save metadata file: {e}")
     
     def _get_file_hash(self, file_path: Path) -> str:
-        """Calculate MD5 hash of file for change detection"""
+        #Calculate MD5 hash of file for change detection
         hash_md5 = hashlib.md5()
         try:
             with open(file_path, "rb") as f:
@@ -83,7 +83,7 @@ class ContractLifecycleManager:
             return ""
     
     def _extract_text_locally(self, file_path: Path) -> str:
-        """Extract text using local processing methods"""
+        #Extract text using local processing methods
         extension = file_path.suffix.lower()
         
         if extension == '.pdf':
@@ -99,7 +99,7 @@ class ContractLifecycleManager:
             return ""
     
     def _process_single_document(self, file_path: Path) -> List[Document]:
-        """Process a single document and return chunked documents"""
+        #Process a single document and return chunked documents
         logger.info(f"Processing document: {file_path.name}")
         
         # Extract text using local processing
@@ -139,12 +139,12 @@ class ContractLifecycleManager:
         return documents
     
     def _get_document_id(self, doc: Document) -> str:
-        """Generate unique ID for document chunk"""
+        #Generate unique ID for document chunk
         content_hash = hashlib.md5(doc.page_content.encode()).hexdigest()[:8]
         return f"{doc.metadata['file_name']}_{doc.metadata['chunk_index']}_{content_hash}"
     
     def _scan_for_changes(self) -> Tuple[List[Path], List[Path], List[str]]:
-        """Scan for new, modified, and deleted files"""
+        #Scan for new, modified, and deleted files
         current_files = {}
         new_files = []
         modified_files = []
@@ -177,7 +177,7 @@ class ContractLifecycleManager:
         return new_files, modified_files, deleted_files
     
     def _add_documents_to_db(self, documents: List[Document]):
-        """Add document chunks to ChromaDB"""
+        #Add document chunks to ChromaDB
         if not documents:
             return
         
@@ -196,7 +196,7 @@ class ContractLifecycleManager:
             logger.error(f"Error adding documents to database: {e}")
     
     def _remove_documents_from_db(self, file_name: str):
-        """Remove all chunks for a specific file from ChromaDB"""
+        #Remove all chunks for a specific file from ChromaDB#z
         try:
             self.collection.delete(where={"file_name": file_name})
             logger.info(f"Removed documents for file: {file_name}")
@@ -204,7 +204,7 @@ class ContractLifecycleManager:
             logger.error(f"Error removing documents for {file_name}: {e}")
     
     def process_documents(self, force_reprocess: bool = False) -> Dict[str, int]:
-        """Process all documents and update the vector database"""
+        #Process all documents and update the vector database
         logger.info("Starting document processing pipeline...")
         
         stats = {
@@ -278,7 +278,7 @@ class ContractLifecycleManager:
         return stats
     
     def query_documents(self, query: str, n_results: int = 5, where_filter: Optional[Dict] = None) -> Dict[str, Any]:
-        """Query the document database"""
+        #Query the document database
         try:
             results = self.collection.query(
                 query_texts=[query],
@@ -298,7 +298,7 @@ class ContractLifecycleManager:
             return {'documents': [], 'metadatas': [], 'distances': [], 'ids': []}
     
     def get_collection_stats(self) -> Dict[str, Any]:
-        """Get statistics about the collection"""
+        #Get statistics about the collection
         try:
             count = self.collection.count()
             return {

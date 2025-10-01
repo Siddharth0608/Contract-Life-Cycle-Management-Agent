@@ -8,7 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 class CLMRetrieval:
-    """Retrieval interface for querying the contract database"""
+    #Retrieval interface for querying the contract database
     
     def __init__(self, clm_manager: ContractLifecycleManager):
         self.clm_manager = clm_manager
@@ -17,7 +17,7 @@ class CLMRetrieval:
                         n_results: int = 5, 
                         file_filter: Optional[str] = None,
                         date_filter: Optional[str] = None) -> List[Dict[str, Any]]:
-        """Search contracts with optional filters"""
+        #Search contracts with optional filters
         
         where_filter = {}
         
@@ -39,12 +39,12 @@ class CLMRetrieval:
             formatted_results.append({
                 'content': results['documents'][i],
                 'metadata': results['metadatas'][i],
-                'similarity_score': 1 - results['distances'][i],  # Convert distance to similarity
+                'similarity_score': 1 - results['distances'][i], 
                 'id': results['ids'][i]
             })
         
         return formatted_results
     
     def get_document_by_filename(self, filename: str) -> List[Dict[str, Any]]:
-        """Get all chunks for a specific document"""
+        #Get all chunks for a specific document
         return self.search_contracts("", file_filter=filename, n_results=100)

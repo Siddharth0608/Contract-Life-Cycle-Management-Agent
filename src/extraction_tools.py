@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 pytesseract.pytesseract.tesseract_cmd = r"/usr/bin/tesseract"
 
 class DocumentProcessor:
-    """Handles document processing with various file types and OCR capabilities"""
+    #Handles document processing with various file types and OCR capabilities
     
     def __init__(self):
         self.text_splitter = RecursiveCharacterTextSplitter(
@@ -26,7 +26,7 @@ class DocumentProcessor:
         )
     
     def extract_text_from_pdf(self, file_path: str) -> str:
-        """Extract text from PDF, including OCR for image-based pages"""
+        #Extract text from PDF, including OCR for image-based pages#
         try:
             doc = fitz.open(file_path)
             full_text = ""
@@ -57,7 +57,7 @@ class DocumentProcessor:
             return ""
     
     def extract_text_from_docx(self, file_path: str) -> str:
-        """Extract text from DOCX files"""
+        #Extract text from DOCX files
         try:
             from docx import Document as DocxDocument
             doc = DocxDocument(file_path)
@@ -73,7 +73,7 @@ class DocumentProcessor:
             return ""
     
     def extract_text_from_txt(self, file_path: str) -> str:
-        """Extract text from plain text files"""
+        #Extract text from plain text files
         try:
             with open(file_path, 'r', encoding='utf-8') as file:
                 return file.read().strip()
@@ -82,7 +82,7 @@ class DocumentProcessor:
             return ""
     
     def extract_text_from_image(self, file_path: str) -> str:
-        """Extract text from image files using OCR"""
+        #Extract text from image files using OCR
         try:
             image = Image.open(file_path)
             text = pytesseract.image_to_string(image, lang='eng')
